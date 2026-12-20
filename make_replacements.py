@@ -2,7 +2,10 @@ import re
 import argparse
 
 def load_replacements(file_path):
-    """Load regex replacements from a file with 'pattern;replacement' rows."""
+    """Load regex replacements from a file with 'pattern;replacement' rows.
+
+    Use literal '\\n' in either field to represent a newline.
+    """
     replacements = []
     with open(file_path, encoding="utf-8") as f:
         for line in f:
@@ -10,6 +13,8 @@ def load_replacements(file_path):
             if not line or ";" not in line:
                 continue
             pattern, repl = line.split(";", 1)
+            pattern = pattern.replace(r"\n", "\n")
+            repl = repl.replace(r"\n", "\n")
             replacements.append((pattern, repl))
     return replacements
 
